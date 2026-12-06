@@ -220,7 +220,7 @@ let MXT=null;
 function mxOn(t){clearTimeout(MXT);const m=sec("mx");if(!m)return;sec("mxt").textContent=t.length>240?t.slice(0,237)+"…":t;m.classList.add("on")}
 function mxOff(){clearTimeout(MXT);MXT=setTimeout(()=>{const m=sec("mx");if(m)m.classList.remove("on")},500)}
 function talk(u,t){u.addEventListener("start",()=>mxOn(t));u.addEventListener("end",mxOff);u.addEventListener("error",mxOff)}
-function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),sl=slow&&s.includes(" ")?s.replace(/[.,!?]/g,"").split(" ").join(", "):s,u=U(sl,L?vLEO:vEN,"en-US",slow?0.3:rate,L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),u=U(s,L?vLEO:vEN,"en-US",slow?0.4:rate,L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 function sayEs(t,cb){try{speechSynthesis.cancel();const s=strip(t),u=U(s,vES,"es-PE",0.75);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 
 // ---------- sonidos y fiesta ----------
