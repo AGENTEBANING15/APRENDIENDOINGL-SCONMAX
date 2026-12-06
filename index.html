@@ -36,8 +36,9 @@ header{height:8px;background:linear-gradient(90deg,#FF7BAC 0 20%,#FFC83D 20% 40%
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt{background:#fff;border:4px solid transparent;border-radius:22px;font-size:3.8rem;padding:10px;cursor:pointer;box-shadow:0 4px 0 #0002;font-family:inherit;line-height:1.2}
 .dm{text-align:left}.vd{margin-top:8px;border-radius:14px;padding:8px 12px;font-size:1rem;line-height:1.35}.vd.ok{background:#E8F8EC;color:#1f7a3d;border:2px solid #3BAA5C}.vd.bad{background:#FDECEC;color:#a32d2d;border:2px solid #E5484D}.vd small{font-size:.95rem;color:inherit}.dm .row{justify-content:flex-start}
-.sl{width:40px;height:48px;border-radius:12px;background:#fffdf5;border:3px dashed #d9cfae;font-size:1.6rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;color:#2F7FD8}.sl.ok{border:3px solid var(--ok);background:#fff}.chip.lt{font-size:1.6rem;min-width:52px;text-align:center}
+.sl{width:40px;height:48px;border-radius:12px;background:#fffdf5;border:3px dashed #d9cfae;font-size:1.6rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;color:#2F7FD8}.sl{cursor:pointer}.sl.full{border:3px solid #4DA3FF;background:#fff}.sl.bad{border:3px solid var(--bad);background:#FDECEC;color:var(--bad)}.sl.ok{border:3px solid var(--ok);background:#fff}.chip.lt{font-size:1.6rem;min-width:52px;text-align:center}
 .tile.todo{background:#ECEAE4!important}.tile.todo .em,.tile.todo b{filter:grayscale(1);opacity:.55}.tile .ck{position:absolute;top:4px;right:6px;font-size:1.3rem}
+.sum .mx{display:none}.sp{display:flex;gap:10px;align-items:center;background:#FFF8E1;border-radius:14px;padding:8px 10px;margin:6px 0}
 .ex{background:#FFFDF5;border:3px dashed #eadfb8;border-radius:16px;padding:10px;margin:12px 0}.mo{display:inline-block;background:#fff;border:3px solid #eee;border-radius:16px;padding:6px 12px;font-size:2.2rem;text-align:center;line-height:1.2}.mo.ok{border-color:var(--ok);background:#E8F8EC}.mo small{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
 .opt small{display:block;font-size:1.05rem;font-weight:700;color:var(--mut);line-height:1.2}.opt.txt{font-size:1.5rem;font-weight:700;padding:14px 8px}
 .opt.ok{border-color:var(--ok);background:#E8F8EC}.opt.bad{border-color:var(--bad);background:#FDECEC}
@@ -331,7 +332,8 @@ function flipM(k){const c=q.cards[k];if(q.lock||c.ok||q.open.includes(k))return;
 
 // ---------- 4. repite conmigo ----------
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null;
-const nrm=s=>String(s).toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten"],HOM={ate:"eight",to:"two",too:"two",for:"four",won:"one",know:"no",read:"red",sea:"see",sun:"son",hi:"hello",hey:"hello","i'm":"i am","it's":"it is","let's":"lets","what's":"what is"};
+const nrm=s=>String(s).toLowerCase().replace(/\d+/g,d=>" "+(NUMW[+d]||d)+" ").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim().split(" ").map(w=>HOM[w]||w).join(" ").replace(/'/g,"");
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 const sim=(a,b)=>!a||!b?0:1-lev(a,b)/Math.max(a.length,b.length);
 function repite(){view="act";q={it:[...shuf(W()).slice(0,4),rnd(F())],k:0,ok:0,tries:0};drawR()}
@@ -340,14 +342,21 @@ function drawR(){if(q.k>=q.it.length)return fin(3);const x=q.it[q.k];q.tries=0;
   <div class="row c" style="margin-top:8px"><button class="btn bl" onclick="say(q.it[q.k][0])">🔊 Escuchar</button><button class="btn" onclick="say(q.it[q.k][0],1)">🐢</button></div></div>
   <div class="center">${SR?`<button class="mic" id="mic" onclick="listen()" aria-label="Hablar">🎤</button><p id="msg" class="msg">Toca el micrófono y dilo 🗣️</p>`:`<p id="msg" class="msg">🗣️ ¡Dilo en voz alta 3 veces!</p><button class="btn go" onclick="okR()">¡Lo dije! ✓</button>`}</div>`;
   setTimeout(()=>say(x[0]),300)}
-function listen(){rec("mic","msg",judge)}
-function rec(mi,ms,cb){if(REC){try{REC.stop()}catch(e){}return}SQN++;try{speechSynthesis.cancel()}catch(e){}
-  const r=new SR();REC=r;r.lang="en-US";r.interimResults=false;r.continuous=false;r.maxAlternatives=5;let got=false;
-  sec(mi).classList.add("on");sec(ms).textContent="Te escucho… 👂";
-  r.onresult=e=>{got=true;cb([...e.results[0]].map(a=>a.transcript))};
-  r.onerror=e=>{if(e.error==="not-allowed")toast("Pídele a un adulto que permita el micrófono 🎤")};
-  r.onend=()=>{REC=null;const m=sec(mi);if(m)m.classList.remove("on");if(!got){const s=sec(ms);if(s)s.textContent="No te escuché bien. Toca el micrófono otra vez 🎤"}};
-  try{r.start()}catch(e){REC=null}}
+function listen(){const x=q.it[q.k];rec("mic","msg",judge,x[0],()=>{q.tries=1;okR()})}
+let NH={k:"",n:0};
+function rec(mi,ms,cb,tx,skip){if(REC){try{REC.stop()}catch(e){}return}SQN++;try{speechSynthesis.cancel()}catch(e){}
+  const key=mi+"|"+(tx||"");if(NH.k!==key)NH={k:key,n:0};
+  let got=false,re=0,last=[];const t0=Date.now();
+  const go=()=>{const r=new SR();REC=r;r.lang="en-US";r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+    r.onresult=e=>{if(got)return;const al=[];let fin=false;for(const res of e.results){for(const a of res)al.push(a.transcript);if(res.isFinal)fin=true}last=al;
+      if(tx&&match(al,tx)){got=true;try{r.stop()}catch(x){}cb(al);return}if(fin){got=true;cb(al)}};
+    r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Pídele a un adulto que permita el micrófono 🎤")};
+    r.onend=()=>{REC=null;if(got)return off();if(last.length){got=true;off();return cb(last)}
+      if(re<1&&Date.now()-t0<7000){re++;const s=sec(ms);if(s)s.textContent="Te escucho… habla fuerte y claro 👂";setTimeout(()=>{try{go()}catch(x){off()}},150);return}
+      off();NH.n++;const s=sec(ms);if(s)s.innerHTML="No te escuché bien. Toca el micrófono y habla justo después 🎤"+(skip&&NH.n>=2?`<br><button class="btn sm go" id="nhok" style="margin-top:6px">¡Ya lo dije! ✓</button>`:"");const b=sec("nhok");if(b)b.onclick=skip};
+    try{r.start()}catch(x){REC=null;off()}};
+  const off=()=>{const m=sec(mi);if(m)m.classList.remove("on")};
+  sec(mi).classList.add("on");sec(ms).textContent="Te escucho… 👂";go()}
 function match(alts,tx){const t=nrm(tx),tw=t.split(" ");return alts.some(a=>{const h=nrm(a),hw=h.split(" ");return h.includes(t)||sim(h,t)>=0.6||tw.filter(w=>hw.some(z=>sim(z,w)>=0.7)).length>=Math.ceil(tw.length*0.7)})}
 function judge(alts){const x=q.it[q.k],ok=match(alts,x[0]);
   if(ok)okR();else{q.tries++;dingBad();const M=mal();sec("msg").innerHTML=`Escuché: «${alts[0]}»<br>${q.tries>=2?`¡Buen intento! 💪 <button class="btn sm go" onclick="q.k++;drawR()">Siguiente ▶</button>`:"🦉 "+M+" 👂"}`;seq([[M,1],[x[0]]])}}
@@ -374,15 +383,17 @@ function roleD(){const t=++DT,c=C();let k=0,tr=0;document.querySelectorAll(".dm"
       if(!SR){sec("rgo").onclick=()=>ok();return}
       sec("rmic").onclick=()=>rec("rmic","rmsg",alts=>{if(t!==DT)return;if(match(alts,l[1]))return ok(alts[0]);tr++;dingBad();
         sec("rmsg").innerHTML=`<div class="vd bad">❌ <b>Hay que corregir</b><br><small>Dijiste: «${esc(alts[0])}»</small><br><small>Se dice: <b>${l[1]}</b></small></div>${tr>=2?`<button class="btn sm go" id="rsk" style="margin-top:6px">Siguiente ▶</button>`:`<div style="margin-top:4px">👉 Toca el micrófono otra vez</div>`}`;
-        if(tr>=2)sec("rsk").onclick=()=>{slot.innerHTML="";k++;nx()};seq([[tr>=2?"No te preocupes, se dice así:":"¡Casi! Escucha cómo se dice:",1],[l[1],0,"leo",1]])})}
+        if(tr>=2)sec("rsk").onclick=()=>{slot.innerHTML="";k++;nx()};seq([[tr>=2?"No te preocupes, se dice así:":"¡Casi! Escucha cómo se dice:",1],[l[1],0,"leo",1]])},l[1],()=>ok())}
     else{st("🦉 Max está hablando… 👂");k++;seq([[l[1]]],()=>setTimeout(nx,300))}};nx()}
 
 // ---------- 6. completa la palabra ----------
 const SPW=()=>W().filter(x=>/^[a-z]{2,8}$/.test(x[0]));
-function spellUI(x,done){const w=x[0],L=shuf(w.split("").map(c=>({c})));let n=0,miss=0,end=false;
-  const draw=()=>{sec("spz").innerHTML=`<div class="huge" style="font-size:4rem">${x[2]}</div><p class="es" style="font-size:1.2rem;margin:0 0 8px">${x[1]} · ¿cómo se escribe en inglés?</p><div class="row c" style="gap:6px">${w.split("").map((c,i)=>`<span class="sl${i<n?" ok":""}">${i<n?c:""}</span>`).join("")}</div><div class="row c" style="margin-top:14px">${L.map((o,j)=>o.u?"":`<span class="chip lt" onclick="SPT(${j})">${o.c}</span>`).join("")}</div><div class="center" style="margin-top:10px"><button class="btn sm" onclick="say('${w}',1)">🔊 Pista</button></div>`};
-  window.SPT=j=>{if(end)return;const o=L[j];if(o.c===w[n]){o.u=1;n++;tone(600+n*70,.12);draw();if(n===w.length){end=true;done(!miss)}}
-    else{miss++;dingBad();const m=sec("msg");if(m)m.innerHTML="🦉 ¡Casi! Esa letra no va ahí. Busca otra 🔎";sayEs(rnd(["¡Casi! Esa letra no va ahí.","No te desanimes, busca otra letra.","¡Uy! Esa no es. Inténtalo otra vez."]))}};
+function spellUI(x,done){const w=x[0],L=shuf(w.split("").map(c=>({c}))),S=w.split("").map(()=>null);let miss=0,end=false,bad=[];
+  const draw=()=>{sec("spz").innerHTML=`<div class="huge" style="font-size:4rem">${x[2]}</div><p class="es" style="font-size:1.2rem;margin:0 0 8px">${x[1]} · ¿cómo se escribe en inglés?</p><div class="row c" style="gap:6px">${S.map((j,i)=>`<span class="sl${j!==null?(end?" ok":bad.includes(i)?" bad":" full"):""}" onclick="SPB(${i})">${j!==null?L[j].c:""}</span>`).join("")}</div><div class="row c" style="margin-top:14px;min-height:56px">${L.map((o,j)=>S.includes(j)?"":`<span class="chip lt" onclick="SPT(${j})">${o.c}</span>`).join("")}</div><p class="es" style="margin:8px 0 0;font-size:.95rem">Toca una letra para subirla · tócala arriba para bajarla</p><div class="center" style="margin-top:8px"><button class="btn sm" onclick="say('${w}',1)">🔊 Pista</button></div>`};
+  window.SPT=j=>{if(end)return;const i=S.indexOf(null);if(i<0)return;S[i]=j;bad=[];tone(520+i*60,.1);draw();
+    if(!S.includes(null)){const t=S.map(k=>L[k].c).join("");if(t===w){end=true;draw();done(!miss)}else{miss++;dingBad();bad=S.map((k,q)=>L[k].c!==w[q]?q:-1).filter(q=>q>=0);draw();
+      const m=sec("msg");if(m)m.innerHTML="🦉 ¡Casi! Toca las letras en <b style='color:#E5484D'>rojo</b> para bajarlas y cámbialas 🔄";sayEs(rnd(["¡Casi! Cambia las letras rojas.","No te desanimes, cambia las letras rojas.","¡Uy! Algunas letras no van ahí. Cámbialas."]))}}};
+  window.SPB=i=>{if(end||S[i]===null)return;S[i]=null;bad=bad.filter(q=>q!==i);tone(400,.08);draw()};
   draw()}
 function deletrea(){view="act";const ws=shuf(SPW()).slice(0,4);q={it:ws.length?ws:shuf(W()).slice(0,4),k:0,ok:0};drawS()}
 function drawS(){if(q.k>=q.it.length)return fin(5);const x=q.it[q.k];
@@ -410,11 +421,21 @@ function resT(ok,x){let pr;if(ok){q.ok++;dingOk();sec("msg").innerHTML=`✅ <b>$
 function ansT(b){const x=q.it[q.k].x;document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.r==="1")o.classList.add("ok")});if(b.dataset.r!=="1")b.classList.add("bad");resT(b.dataset.r==="1",x)}
 function chkO(){const x=q.it[q.k].x;if(q.pool.length)return toast("Usa todas las palabras 😉");sec("chk").disabled=true;resT(nrm(q.built.join(" "))===nrm(x[0]),x)}
 function endT(){const n=q.it.length,pct=Math.round(q.ok/n*100),s=stars(pct),pass=pct>=70,d=D[cur];registrar(pct);
-  if(pass){markSt(6);confetti();fanfare()}let mf=motiv(pass);if(pass&&cur===ND-1)mf=mf.replace("Continúa con la clase siguiente.","¡Terminaste todo el curso, eres un campeón!");setTimeout(()=>sayEs(mf),1100);
+  if(pass){markSt(6);confetti();fanfare()}let mf=motiv(pass);if(pass&&cur===ND-1)mf=mf.replace("Continúa con la clase siguiente.","¡Terminaste todo el curso, eres un campeón!");if(pass)setTimeout(resumen,1300);else setTimeout(()=>sayEs(mf),1100);
   app.innerHTML=hdr("🏆 Reto final")+`<div class="card center"><div style="font-size:2.6rem">${pass?"⭐".repeat(s):"💪"}</div><div class="big">${q.ok} de ${n}</div>
   ${pass?`<p style="font-size:1.2rem">¡Ganaste el sticker!</p><div style="font-size:5rem;line-height:1.1">${d.e}</div>`:`<p style="font-size:1.1rem">Necesitas ${Math.ceil(n*0.7)} para pasar. ¡Tú puedes!</p>`}
   <div class="max" style="justify-content:center">${OWL(60)}<div class="bub">${mf} <button class="btn sm" onclick="sayEs('${esc(mf)}')">🔁</button></div></div>
   <div class="row c" style="margin-top:8px"><button class="btn" onclick="reto()">↺ Jugar otra vez</button>${pass&&cur<ND-1?`<button class="btn go" onclick="openDay(${cur+1})">Día ${cur+2} ▶</button>`:`<button class="btn bl" onclick="camino()">Volver al camino</button>`}</div></div>`}
+
+// ---------- resumen de la clase ----------
+const LEARN=["saludar, despedirnos y decir nuestro nombre","decir los colores","contar hasta diez y decir cuántos años tenemos","nombrar animales y decir qué mascota tenemos",null,"presentar a nuestra familia","nombrar las partes del cuerpo","nombrar comidas y pedir algo con educación","nombrar la ropa",null,"nombrar las partes de la casa","nombrar las cosas del colegio","nombrar juguetes e invitar a jugar","decir cómo nos sentimos",null,"hablar del clima","nombrar cosas de la naturaleza","decir lo que podemos hacer","hablar de deportes",null,"decir qué queremos ser de grandes","decir cómo vamos a los lugares","nombrar lugares de la ciudad","nombrar animales salvajes",null,"nombrar frutas y verduras y decir qué nos gusta","saludar en un cumpleaños","usar palabras opuestas","contar nuestro día",null];
+function resumen(){const d=D[cur],f=F(),a=f[0],b=f[1]||f[0],n=nom(),ap=LEARN[cur]?"Hoy aprendimos a "+LEARN[cur]+".":"Hoy repasamos lo que aprendimos en los últimos días.";
+  const t1="¡Muy bien"+(n?", "+n:"")+"! "+ap;
+  const ph=x=>`<div class="sp"><button class="btn sm bl" onclick="say('${esc(x[0])}')">🔊</button><div><div class="word" style="font-size:1.35rem">${x[0]}</div>${x[3]?`<div class="pr" style="font-size:1rem">[ ${x[3]} ]</div>`:""}<div class="es">${x[1]}</div></div></div>`;
+  const m=document.createElement("div");m.className="modal";document.body.classList.add("sum");
+  m.innerHTML=`<div class="card" style="text-align:left;max-width:420px"><div class="max" style="margin:0 0 8px">${OWL(78)}<div class="bub"><b>${t1}</b></div></div><div class="es" style="font-weight:700;margin:4px 0">📚 Por ejemplo:</div>${ph(a)}${b!==a?ph(b):""}<button class="btn go" style="width:100%;margin-top:12px;font-size:1.2rem">¡Genial! ✓</button></div>`;
+  m.querySelector(".btn.go").onclick=()=>{SQN++;try{speechSynthesis.cancel()}catch(e){}m.remove();document.body.classList.remove("sum")};document.body.append(m);
+  seq([[t1+" Por ejemplo, para decir: "+a[1]+", decimos:",1],[a[0]]].concat(b!==a?[["Y también:",1],[b[0]],["que significa: "+b[1],1]]:[]))}
 
 // ---------- motivación y bienvenida ----------
 const MOT_OK=["¡Genial! Lo has hecho muy bien. Continúa con la clase siguiente.","¡Excelente! Ganaste tu sticker. Continúa con la clase siguiente.","¡Muy bien! Cada día aprendes más. Continúa con la clase siguiente.","¡Súper! Lo lograste. Continúa con la clase siguiente.","¡Felicitaciones! Tu esfuerzo da frutos. Continúa con la clase siguiente."];
