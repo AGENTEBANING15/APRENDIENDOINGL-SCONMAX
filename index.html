@@ -30,11 +30,14 @@ header{height:8px;background:linear-gradient(90deg,#FF7BAC 0 20%,#FFC83D 20% 40%
 .center{text-align:center}
 .huge{font-size:6rem;line-height:1.1}
 .word{font-size:2.4rem;font-weight:800;color:#2F7FD8;line-height:1.15}
-.pr{color:var(--or);font-weight:700;font-size:1.1rem}
+.pr{color:#2E9A4F;font-weight:700;font-size:1.1rem}
 .es{color:var(--mut);font-size:.95rem}
 .msg{min-height:44px;margin-top:10px;font-size:1.1rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt{background:#fff;border:4px solid transparent;border-radius:22px;font-size:3.8rem;padding:10px;cursor:pointer;box-shadow:0 4px 0 #0002;font-family:inherit;line-height:1.2}
+.dm{text-align:left}.vd{margin-top:8px;border-radius:14px;padding:8px 12px;font-size:1rem;line-height:1.35}.vd.ok{background:#E8F8EC;color:#1f7a3d;border:2px solid #3BAA5C}.vd.bad{background:#FDECEC;color:#a32d2d;border:2px solid #E5484D}.vd small{font-size:.95rem;color:inherit}.dm .row{justify-content:flex-start}
+.sl{width:40px;height:48px;border-radius:12px;background:#fffdf5;border:3px dashed #d9cfae;font-size:1.6rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;color:#2F7FD8}.sl.ok{border:3px solid var(--ok);background:#fff}.chip.lt{font-size:1.6rem;min-width:52px;text-align:center}
+.tile.todo{background:#ECEAE4!important}.tile.todo .em,.tile.todo b{filter:grayscale(1);opacity:.55}.tile .ck{position:absolute;top:4px;right:6px;font-size:1.3rem}
 .ex{background:#FFFDF5;border:3px dashed #eadfb8;border-radius:16px;padding:10px;margin:12px 0}.mo{display:inline-block;background:#fff;border:3px solid #eee;border-radius:16px;padding:6px 12px;font-size:2.2rem;text-align:center;line-height:1.2}.mo.ok{border-color:var(--ok);background:#E8F8EC}.mo small{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
 .opt small{display:block;font-size:1.05rem;font-weight:700;color:var(--mut);line-height:1.2}.opt.txt{font-size:1.5rem;font-weight:700;padding:14px 8px}
 .opt.ok{border-color:var(--ok);background:#E8F8EC}.opt.bad{border-color:var(--bad);background:#FDECEC}
@@ -182,6 +185,8 @@ B[29]={t:"Big review",es:"¡Gran repaso!",e:"🏆",w:[0,1,3,5,7,12,17,23].map(k=
   c:[["🦉","You finished! Great job!","¡Terminaste! ¡Buen trabajo!"],["🧒","Thank you, Max!","¡Gracias, Max!"],["🦉","Are you happy?","¿Estás feliz?"],["🧒","Yes! I can speak English!","¡Sí! ¡Puedo hablar inglés!"]],
   tip:"¡Llegaste al último día! Hoy repasamos de todo un poco. ¡Eres un campeón! 🏆",rev:1};
 
+const PRON={"Hello! I am Max.": "jelóu! ái am maks", "What is your name?": "uát is iór néim?", "My name is Leo.": "mái néim is líou", "It is red.": "it is red", "I like blue.": "ái láik blu", "What color is it?": "uát kólor is it?", "I am eight.": "ái am éit", "How old are you?": "jáu óuld ar iú?", "One, two, three!": "uán, tu, zrí!", "I have a dog.": "ái jav a dog", "The cat is black.": "de kat is blak", "I like rabbits.": "ái láik rábits", "This is my mom.": "dis is mái mom", "I love my family.": "ái lav mái fámili", "I have a sister.": "ái jav a síster", "Touch your nose!": "tach iór nóus!", "I have two eyes.": "ái jav tu áis", "Clap your hands!": "klap iór jands!", "I am hungry.": "ái am jángri", "I like apples.": "ái láik ápols", "Can I have water, please?": "kan ái jav uóter, plíis?", "Put on your shoes.": "put on iór shúus", "I like your hat.": "ái láik iór jat", "My shirt is blue.": "mái shert is blu", "This is my house.": "dis is mái jáus", "Open the door, please.": "óupen de dor, plíis", "I sleep in my bed.": "ái slíip in mái bed", "Open your book.": "óupen iór buk", "I have a pencil.": "ái jav a pénsil", "Good morning, teacher!": "gud mórning, tíicher!", "Let's play!": "lets pléi!", "My ball is red.": "mái bol is red", "I have a robot.": "ái jav a róubot", "How are you?": "jáu ar iú?", "I am happy.": "ái am jápi", "I am tired.": "ái am táierd", "It is sunny today.": "it is sáni tudéi", "It is cold!": "it is kóuld!", "Look, a rainbow!": "luk, a réinbou!", "The sun is yellow.": "de san is iélou", "I see a star.": "ái síi a star", "The tree is big.": "de trí is big", "I can run.": "ái kan ran", "Let's dance!": "lets dans!", "Jump, jump, jump!": "yamp, yamp, yamp!", "I play soccer.": "ái pléi sóker", "Let's ride a bike!": "lets ráid a báik!", "We win!": "uí uín!", "I want to be a doctor.": "ái uónt tu bi a dóktor", "My dad is a farmer.": "mái dad is a fármer", "She is a pilot.": "shi is a páilot", "I go to school by bus.": "ái góu tu skúul bái bas", "The plane is fast.": "de pléin is fast", "Look at the train!": "luk at de tréin!", "Let's go to the park!": "lets góu tu de park!", "I am at the beach.": "ái am at de bíich", "Where is the zoo?": "uér is de zúu?", "The elephant is big.": "di élefant is big", "Monkeys like bananas.": "mánkis láik banánas", "The lion says roar!": "de láion seis róar!", "I like strawberries.": "ái láik stróberis", "Carrots are orange.": "károts ar óranch", "I don't like tomatoes.": "ái dóunt láik toméitous", "Happy birthday!": "jápi bérzdei!", "This gift is for you.": "dis guift is for iú", "Let's sing!": "lets sing!", "The mouse is small.": "de máus is smol", "The turtle is slow.": "de tértol is slóu", "I wake up at seven.": "ái uéik ap at séven", "I eat breakfast.": "ái íit brékfast", "I do my homework.": "ái du mái jóumuerk"};
+B.forEach(d=>d.f.forEach(x=>{if(!x[3]&&PRON[x[0]])x[3]=PRON[x[0]]}));
 const D=B,ND=B.length;
 const HOY=["los saludos","los colores","los números","los animales",null,"la familia","las partes del cuerpo","la comida","la ropa",null,"la casa","el colegio","los juguetes","los sentimientos",null,"el clima","la naturaleza","las acciones","los deportes",null,"los oficios","el transporte","los lugares","los animales salvajes",null,"las frutas y verduras","la fiesta de cumpleaños","los opuestos","tu día",null];
 const COL=["#FFD6E0","#D6F0FF","#D9F7D6","#FFF0C2","#EADCFF","#FFE1CC"];
@@ -190,7 +195,7 @@ const app=document.getElementById("app"),sec=id=>document.getElementById(id);
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const esc=s=>String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,"&quot;");
-const strip=s=>String(s).replace(/<[^>]+>/g,"");
+const strip=s=>String(s).replace(/<[^>]+>/g,"").replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu,"").replace(/\s*=\s*/g,", ").replace(/\s+([.,!?])/g,"$1").replace(/\s{2,}/g," ").trim();
 let cur=0,view="home",q=null,done={},USER=null,TOKEN=null,MAXD=ND,ST={};
 const W=()=>D[cur].w,F=()=>D[cur].f,C=()=>D[cur].c;
 const stars=p=>p>=100?3:p>=85?2:p>=70?1:0;
@@ -211,7 +216,7 @@ let MXT=null;
 function mxOn(t){clearTimeout(MXT);const m=sec("mx");if(!m)return;sec("mxt").textContent=t.length>110?t.slice(0,107)+"…":t;m.classList.add("on")}
 function mxOff(){clearTimeout(MXT);MXT=setTimeout(()=>{const m=sec("mx");if(m)m.classList.remove("on")},500)}
 function talk(u,t){u.addEventListener("start",()=>mxOn(t));u.addEventListener("end",mxOff);u.addEventListener("error",mxOff)}
-function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),u=U(s,L?vLEO:vEN,"en-US",slow?0.45:rate,L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),sl=slow&&s.includes(" ")?s.replace(/[.,!?]/g,"").split(" ").join(", "):s,u=U(sl,L?vLEO:vEN,"en-US",slow?0.3:rate,L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 function sayEs(t,cb){try{speechSynthesis.cancel();const s=strip(t),u=U(s,vES,"es-PE",0.75);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 
 // ---------- sonidos y fiesta ----------
@@ -236,7 +241,7 @@ function home(){view="home";SQN++;try{speechSynthesis.cancel()}catch(e){}const n
   <div class="max">${OWL(80)}<div class="bub">Hello, <b>${nom()||"friend"}</b>! 👋<br>¡Vamos a aprender inglés jugando!</div></div>
   <button class="btn go" style="width:100%;font-size:1.45rem;padding:16px" onclick="openDay(${nx})">▶ ¡A jugar! · Día ${nx+1} ${D[nx].e}</button>
   <div class="grid" style="margin-top:16px">${D.map((d,i)=>{const lk=i+1>MAXD,s=done[i]!==undefined?stars(done[i]):-1;
-    return `<div class="tile${lk?" lock":""}${i===nx&&!lk?" now":""}" style="background:${COL[i%COL.length]}" onclick="openDay(${i})"><div class="em">${lk?"🔒":d.e}</div><b>Día ${i+1}</b><small>${d.t}</small><div class="stars">${s>0?"⭐".repeat(s):s===0?"·":"&nbsp;"}</div></div>`}).join("")}</div>
+    const ok=passed(i),td=!lk&&!ok&&i!==nx;return `<div class="tile${lk?" lock":""}${i===nx&&!lk?" now":""}${td?" todo":""}" style="background:${COL[i%COL.length]}" onclick="openDay(${i})">${ok?'<span class="ck">✅</span>':""}<div class="em">${lk?"🔒":d.e}</div><b>Día ${i+1}</b><small>${d.t}</small><div class="stars">${s>0?"⭐".repeat(s):s===0?"·":"&nbsp;"}</div></div>`}).join("")}</div>
   <div class="row c" style="margin-top:18px"><button class="btn or" onclick="album()">🏅 Mis stickers</button><button class="btn" onclick="logout()">🚪 Salir</button></div>`;scrollTo(0,0)}
 function album(){view="album";const n=Object.keys(done).filter(k=>done[k]>=70).length;
   app.innerHTML=`<div class="top"><button class="btn sm" onclick="home()">← Inicio</button><span class="pill">🏅 ${n}/${ND}</span></div>
@@ -250,7 +255,7 @@ function ajustes(){const d=document.createElement("div");d.className="modal";
   <div class="row c" style="margin-top:12px"><button class="btn bl" onclick="say('Hello! Let us learn English.')">🔊 Probar</button><button class="btn go" onclick="this.closest('.modal').remove()">Listo</button></div></div>`;document.body.append(d)}
 
 // ---------- camino del día ----------
-const SX=[["📖","Aprende","#D6F0FF",()=>intro(0)],["🎧","Escucha y toca","#FFE1CC",()=>intro(1)],["🃏","Memoria","#EADCFF",()=>intro(2)],["🎤","Repite conmigo","#FFD6E0",()=>intro(3)],["💬","Mini diálogo","#D9F7D6",()=>intro(4)],["🏆","Reto final","#FFF0C2",()=>intro(5)]];
+const SX=[["📖","Aprende","#D6F0FF",()=>intro(0)],["🎧","Escucha y toca","#FFE1CC",()=>intro(1)],["🃏","Memoria","#EADCFF",()=>intro(2)],["🎤","Repite conmigo","#FFD6E0",()=>intro(3)],["💬","Mini diálogo","#D9F7D6",()=>intro(4)],["✏️","Completa la palabra","#E1F5EE",()=>intro(5)],["🏆","Reto final","#FFF0C2",()=>intro(6)]];
 const stKey=()=>"ek_st_"+(USER?USER.u:"");
 function stLoad(){try{ST=JSON.parse(LS.get(stKey())||"{}")}catch(e){ST={}}}
 function markSt(k){const a=ST[cur]=ST[cur]||[];if(!a.includes(k)){a.push(k);LS.set(stKey(),JSON.stringify(ST))}}
@@ -267,7 +272,7 @@ const hdr=(t,k,n)=>`<div class="top"><button class="btn sm" onclick="camino()">�
 const BIEN=()=>["¡Muy bien! Sigue así.","¡Excelente, "+am()+"! Lo hiciste muy bien.","¡Genial! Vas muy bien.","¡Súper! Sigue así.","¡Eso es! Eres "+(sexo()==="F"?"una campeona":"un campeón")+"."],MAL=()=>["¡Oh, no te desanimes! Inténtalo otra vez.","¡Casi! Tú puedes.","No pasa nada, "+am()+". Vuelve a intentarlo.","¡Ánimo! La próxima te sale."];
 const bien=()=>rnd(BIEN()),mal=()=>rnd(MAL());
 let SQN=0;
-const dur=(t,es,sl)=>(es?450+t.length*85:500+t.length*110)*(sl?1.5:1);
+const dur=(t,es,sl)=>(es?450+t.length*85:500+t.length*110)*(sl?2.3:1);
 function seq(parts,next){const id=++SQN;let k=0;const run=()=>{if(id!==SQN)return;if(k>=parts.length){if(next)next();return}const p=parts[k++],me=k;let ok=false;const go=()=>{if(ok||id!==SQN||k!==me)return;ok=true;run()};if(p[4])p[4]();if(p[1])sayEs(p[0],go);else say(p[0],p[3],go,p[2]);setTimeout(go,dur(p[0],p[1],p[3]))};run()}
 const FIN=["¡Genial! Lo has hecho muy bien.","¡Muy bien! Lo lograste.","¡Excelente trabajo!","¡Súper! Lo hiciste genial."];
 function fin(k){markSt(k);confetti();fanfare();const p=rnd(PRAISE),nx=k+1<SX.length?k+1:-1,ft=rnd(FIN)+(nx>=0?" Continúa con la siguiente actividad.":"");setTimeout(()=>sayEs(ft),500);
@@ -275,7 +280,7 @@ function fin(k){markSt(k);confetti();fanfare();const p=rnd(PRAISE),nx=k+1<SX.len
   <div class="row c" style="margin-top:10px">${nx>=0?`<button class="btn go" onclick="SX[${nx}][3]()">Siguiente: ${SX[nx][0]} ${SX[nx][1]} ▶</button>`:""}<button class="btn" onclick="camino()">Volver al camino</button></div></div>`}
 
 // ---------- instrucciones ----------
-const START=[()=>aprende(),()=>escucha(),()=>memoria(),()=>repite(),()=>dialogo(),()=>reto()];
+const START=[()=>aprende(),()=>escucha(),()=>memoria(),()=>repite(),()=>dialogo(),()=>deletrea(),()=>reto()];
 const mini=(e,t,ok)=>`<span class="mo${ok?" ok":""}">${e}${t?`<small>${t}</small>`:""}</span>`;
 function guia(k){const w=W(),x=w[0],y=w[1],f=F()[0],c=C();
   return [["Vamos a aprender palabras nuevas. Mira el dibujo, escucha la palabra en inglés y repítela en voz alta dos veces. Si va muy rápido, toca la tortuga.",
@@ -286,8 +291,10 @@ function guia(k){const w=W(),x=w[0],y=w[1],f=F()[0],c=C();
     `<div class="row c">${mini(x[2])}<b style="font-size:1.6rem">+</b>${mini(`<span style="font-size:1.2rem;color:#2F7FD8">${x[0]}</span>`)}<b style="font-size:1.6rem">= ✅</b></div>`],
    ["Escucha la palabra. Luego toca el micrófono rojo y dila en inglés. Yo te escucho y te ayudo si te equivocas.",
     `<div class="row c"><span style="font-size:3rem">${x[2]}</span><span class="word" style="font-size:1.6rem">${x[0]}</span></div><div class="row c"><span class="mic" style="width:70px;height:70px;font-size:1.8rem;display:inline-flex;align-items:center;justify-content:center">🎤</span><b>→ ✅</b></div>`],
-   ["Primero escucha la conversación entre Max y Leo. Después tú serás Leo: cuando sea tu turno, toca el micrófono y di la frase en inglés.",
-    `<div class="line"><div class="who">🦉</div><div class="bub"><b>${c[0][1]}</b><div class="es">${c[0][2]}</div></div></div><div class="line me"><div class="who">🧒</div><div class="bub"><b>${c[1][1]}</b> 🎤</div></div>`],
+   ["Primero escucha la conversación entre Max y Leo. Luego toca Jugar y tú serás Leo. Cuando sea tu turno, aparecerá un botón rojo con un micrófono en el globo de Leo. Presiónalo, di la frase en inglés y yo te diré si está bien o si hay que corregir.",
+    `<div class="line"><div class="who">🦉</div><div class="bub"><b>${c[0][1]}</b><div class="es">${c[0][2]}</div></div></div><div class="line me"><div class="who">🧒</div><div class="bub" style="outline:4px solid #FFC83D"><b>${c[1][1]}</b><div class="es">${c[1][2]}</div><div class="row" style="margin-top:6px"><span class="mic" style="width:54px;height:54px;font-size:1.4rem;margin:0;display:inline-flex;align-items:center;justify-content:center">🎤</span><b style="font-size:.95rem">← presiona y habla</b></div></div></div><div class="vd ok" style="display:inline-block">✅ <b>¡Bien dicho!</b></div> <div class="vd bad" style="display:inline-block">❌ <b>Hay que corregir</b></div>`],
+   ["Mira el dibujo y escribe la palabra en inglés. Toca las letras en el orden correcto. Si no sabes, toca Pista y escucha la palabra.",
+    (()=>{const z=SPW()[0]||x,w=z[0];return `<div style="font-size:2.6rem">${z[2]}</div><div class="es">${z[1]}</div><div class="row c" style="gap:5px;margin:6px 0">${w.split("").map((c,i)=>`<span class="sl${i<1?" ok":""}">${i<1?c:""}</span>`).join("")}</div><div class="row c">${shuf(w.slice(1).split("")).map(c=>`<span class="chip lt">${c}</span>`).join("")}</div>`})()],
    ["¡Es el reto final! Tienes ocho preguntas: escucha y toca el dibujo, elige la palabra correcta y arma frases. Con seis buenas ganas tu sticker.",
     `<div class="row c">${shuf(f[0].replace(/[.,!?]/g,"").split(" ")).map(z=>`<span class="chip">${z}</span>`).join("")}</div><div class="center" style="margin:6px 0">⬇️</div><div class="center word" style="font-size:1.4rem">${f[0]}</div>`]][k]}
 function intro(k){view="act";SQN++;const g=guia(k);
@@ -297,7 +304,7 @@ function intro(k){view="act";SQN++;const g=guia(k);
   scrollTo(0,0);setTimeout(()=>sayEs(g[0]),300)}
 
 // ---------- 1. aprende ----------
-function aprende(){view="act";q={it:[...W(),...F().map(x=>[x[0],x[1],x[2],""])],k:0};drawA()}
+function aprende(){view="act";q={it:[...W(),...F().map(x=>[x[0],x[1],x[2],x[3]||""])],k:0};drawA()}
 function drawA(){const x=q.it[q.k],last=q.k===q.it.length-1;
   app.innerHTML=hdr("📖 Aprende",q.k+1,q.it.length)+`<div class="card center"><div class="huge">${x[2]}</div><div class="word"${x[0].length>14?' style="font-size:1.7rem"':""}>${x[0]}</div>${x[3]?`<div class="pr">[ ${x[3]} ]</div>`:""}<div class="es" style="font-size:1.25rem">${x[1]}</div>
   <div class="row c" style="margin-top:10px"><button class="btn bl" onclick="say(q.it[q.k][0])">🔊 Escuchar</button><button class="btn" onclick="say(q.it[q.k][0],1)">🐢 Lento</button></div></div>
@@ -350,31 +357,47 @@ function okR(){if(!q.tries)q.ok++;dingOk();sec("msg").innerHTML=`✅ <b>${q.it[q
 let DT=0;
 function dialogo(){view="act";DT++;
   app.innerHTML=hdr("💬 Mini diálogo")+`<p class="center">Escucha a Max 🦉 y a Leo 🧒. Toca un globo para oírlo otra vez.</p>
-  ${C().map((l,i)=>`<div class="line${l[0]==="🧒"?" me":""}" id="dl${i}"><div class="who">${l[0]}</div><div class="bub" onclick="say(C()[${i}][1],0,null,C()[${i}][0]==='🧒'?'leo':'')"><b>${l[1]}</b><div class="es">${l[2]}</div></div></div>`).join("")}
+  ${C().map((l,i)=>`<div class="line${l[0]==="🧒"?" me":""}" id="dl${i}"><div class="who">${l[0]}</div><div class="bub" onclick="say(C()[${i}][1],0,null,C()[${i}][0]==='🧒'?'leo':'')"><b>${l[1]}</b><div class="es">${l[2]}</div>${l[0]==="🧒"?`<div class="dm" id="dm${i}" onclick="event.stopPropagation()"></div>`:""}</div></div>`).join("")}
   <div class="row c"><button class="btn or" onclick="playD()">▶ Escuchar todo</button><button class="btn" onclick="playD(1)">🐢 Lento</button></div>
-  <div class="card center"><b>🎭 Ahora tú eres Leo 🧒</b><p class="es" style="margin:4px 0 8px">Max habla y tú dices las frases de Leo con el micrófono 🎤.</p><button class="btn bl" onclick="roleD()">¡Jugar!</button><div id="rt" style="margin-top:10px"></div></div>
+  <div class="card center"><b>🎭 Ahora tú eres Leo 🧒</b><p class="es" style="margin:4px 0 8px">Max habla y, cuando te toque, aparece el micrófono 🎤 en el globo de Leo.</p><button class="btn bl" onclick="roleD()">¡Jugar!</button><div id="rt" style="margin-top:10px"></div></div>
   <div class="center"><button class="btn go" onclick="DT++;fin(4)">¡Terminé! ✓</button></div>`}
 function hl(i){document.querySelectorAll(".line .bub").forEach(b=>b.style.outline="");const e=sec("dl"+i);if(e)e.querySelector(".bub").style.outline="4px solid #FFC83D"}
 function playD(slow){DT++;seq(C().map((l,i)=>[l[1],0,l[0]==="🧒"?"leo":"",slow,()=>hl(i)]),()=>hl(-1))}
-function roleD(){const t=++DT,c=C();let k=0,tr=0;
-  const nx=()=>{if(t!==DT)return;const rt=sec("rt");if(!rt)return;if(k>=c.length){hl(-1);const f="¡Lo hiciste genial, "+am()+"! Completaste el diálogo.";rt.innerHTML="🎉 <b>"+f+"</b>";dingOk();sayEs(f);return}
-    hl(k);const l=c[k];tr=0;
-    if(l[0]==="🧒"){rt.innerHTML=`<p style="margin:0 0 6px">🧒 <b>¡Tu turno!</b> Di en voz alta:</p><div class="word" style="font-size:1.5rem">${l[1]}</div><div class="row c" style="margin-top:8px"><button class="btn" onclick="say('${esc(l[1])}',1)">🔊 Ayuda</button>${SR?`<button class="mic" id="rmic" style="width:84px;height:84px;font-size:2.2rem">🎤</button>`:`<button class="btn go" id="rgo">Ya lo dije ▶</button>`}</div><p class="msg center" id="rmsg">${SR?"Toca el micrófono y habla 🗣️":""}</p>`;
-      const ok=()=>{dingOk();sec("rmsg").innerHTML="✅ <b>"+l[1]+"</b>";k++;SQN++;setTimeout(nx,800)};
-      if(!SR){sec("rgo").onclick=ok;return}
-      sec("rmic").onclick=()=>rec("rmic","rmsg",alts=>{if(t!==DT)return;if(match(alts,l[1]))return ok();tr++;dingBad();
-        sec("rmsg").innerHTML=`Escuché: «${alts[0]}»<br>${tr>=2?`¡Buen intento! 💪 <button class="btn sm go" id="rsk">Siguiente ▶</button>`:"🦉 ¡Casi! Escucha cómo se dice y repite 👂"}`;
-        if(tr>=2)sec("rsk").onclick=()=>{k++;nx()};seq([[tr>=2?"No te preocupes, se dice así:":"¡Casi! Escucha cómo se dice:",1],[l[1],0,"",1]])})}
-    else{rt.innerHTML="🦉 Max está hablando… 👂";k++;seq([[l[1]]],()=>setTimeout(nx,300))}};nx()}
+function roleD(){const t=++DT,c=C();let k=0,tr=0;document.querySelectorAll(".dm").forEach(e=>e.innerHTML="");
+  const st=h=>{const r=sec("rt");if(r)r.innerHTML=h};
+  const nx=()=>{if(t!==DT)return;if(!sec("dl0"))return;if(k>=c.length){hl(-1);const f="¡Lo hiciste genial, "+am()+"! Completaste el diálogo.";st("🎉 <b>"+f+"</b>");dingOk();confetti();sayEs(f);return}
+    hl(k);const i=k,l=c[i];tr=0;const el=sec("dl"+i);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+    if(l[0]==="🧒"){st("🧒 <b>¡Te toca a ti!</b> Mira el globo celeste 👆");const slot=sec("dm"+i);
+      slot.innerHTML=`<div class="row" style="margin-top:8px;gap:8px">${SR?`<button class="mic" id="rmic" style="width:64px;height:64px;font-size:1.7rem;margin:0">🎤</button>`:`<button class="btn go" id="rgo">Ya lo dije ▶</button>`}<button class="btn sm" id="rhelp">🐢 Ayuda</button></div><div id="rmsg" style="font-size:1rem;font-weight:700;margin-top:4px">👉 ¡Te toca! ${SR?"Toca el micrófono y dilo":"Dilo en voz alta"}</div>`;
+      sec("rhelp").onclick=()=>say(l[1],1,null,"leo");
+      const ok=h=>{dingOk();slot.innerHTML=`<div class="vd ok">✅ <b>¡Bien dicho!</b>${h?`<br><small>Dijiste: «${esc(h)}»</small>`:""}</div>`;k++;SQN++;setTimeout(nx,1400)};
+      if(!SR){sec("rgo").onclick=()=>ok();return}
+      sec("rmic").onclick=()=>rec("rmic","rmsg",alts=>{if(t!==DT)return;if(match(alts,l[1]))return ok(alts[0]);tr++;dingBad();
+        sec("rmsg").innerHTML=`<div class="vd bad">❌ <b>Hay que corregir</b><br><small>Dijiste: «${esc(alts[0])}»</small><br><small>Se dice: <b>${l[1]}</b></small></div>${tr>=2?`<button class="btn sm go" id="rsk" style="margin-top:6px">Siguiente ▶</button>`:`<div style="margin-top:4px">👉 Toca el micrófono otra vez</div>`}`;
+        if(tr>=2)sec("rsk").onclick=()=>{slot.innerHTML="";k++;nx()};seq([[tr>=2?"No te preocupes, se dice así:":"¡Casi! Escucha cómo se dice:",1],[l[1],0,"leo",1]])})}
+    else{st("🦉 Max está hablando… 👂");k++;seq([[l[1]]],()=>setTimeout(nx,300))}};nx()}
+
+// ---------- 6. completa la palabra ----------
+const SPW=()=>W().filter(x=>/^[a-z]{2,8}$/.test(x[0]));
+function spellUI(x,done){const w=x[0],L=shuf(w.split("").map(c=>({c})));let n=0,miss=0,end=false;
+  const draw=()=>{sec("spz").innerHTML=`<div class="huge" style="font-size:4rem">${x[2]}</div><p class="es" style="font-size:1.2rem;margin:0 0 8px">${x[1]} · ¿cómo se escribe en inglés?</p><div class="row c" style="gap:6px">${w.split("").map((c,i)=>`<span class="sl${i<n?" ok":""}">${i<n?c:""}</span>`).join("")}</div><div class="row c" style="margin-top:14px">${L.map((o,j)=>o.u?"":`<span class="chip lt" onclick="SPT(${j})">${o.c}</span>`).join("")}</div><div class="center" style="margin-top:10px"><button class="btn sm" onclick="say('${w}',1)">🔊 Pista</button></div>`};
+  window.SPT=j=>{if(end)return;const o=L[j];if(o.c===w[n]){o.u=1;n++;tone(600+n*70,.12);draw();if(n===w.length){end=true;done(!miss)}}
+    else{miss++;dingBad();const m=sec("msg");if(m)m.innerHTML="🦉 ¡Casi! Esa letra no va ahí. Busca otra 🔎";sayEs(rnd(["¡Casi! Esa letra no va ahí.","No te desanimes, busca otra letra.","¡Uy! Esa no es. Inténtalo otra vez."]))}};
+  draw()}
+function deletrea(){view="act";const ws=shuf(SPW()).slice(0,4);q={it:ws.length?ws:shuf(W()).slice(0,4),k:0,ok:0};drawS()}
+function drawS(){if(q.k>=q.it.length)return fin(5);const x=q.it[q.k];
+  app.innerHTML=hdr("✏️ Completa la palabra",q.k,q.it.length)+`<div class="card center" id="spz"></div><div class="center msg" id="msg"></div>`;
+  spellUI(x,ok=>{if(ok)q.ok++;dingOk();sec("msg").innerHTML=`✅ <b>${x[0]}</b> = ${x[1]}`;q.k++;seq([[x[0]]],drawS)})}
 
 // ---------- 6. reto final ----------
 function reto(){view="act";const w=shuf(W()),f=shuf(F()),it=[];
-  w.slice(0,4).forEach(x=>it.push({t:"le",x}));w.slice(4,6).forEach(x=>it.push({t:"ew",x}));f.slice(0,2).forEach(x=>it.push({t:"ord",x}));
+  w.slice(0,4).forEach(x=>it.push({t:"le",x}));const sp=shuf(SPW().filter(z=>!w.slice(0,4).includes(z)))[0];w.filter(z=>z!==sp).slice(4,sp?5:6).forEach(x=>it.push({t:"ew",x}));if(sp)it.push({t:"sp",x:sp});f.slice(0,2).forEach(x=>it.push({t:"ord",x}));
   q={it:shuf(it),k:0,ok:0};drawT()}
 function drawT(){if(q.k>=q.it.length)return endT();const o=q.it[q.k],x=o.x,h=hdr("🏆 Reto final",q.k,q.it.length)+`<p class="center es">Pregunta ${q.k+1} de ${q.it.length} · ⭐ ${q.ok}</p>`;
   if(o.t==="le"){const op=shuf([x,...shuf(W().filter(z=>z!==x)).slice(0,3)]);
     app.innerHTML=h+`<p class="center">🎧 Escucha y toca el dibujo</p><div class="center"><button class="btn or" style="font-size:1.3rem" onclick="say(q.it[q.k].x[0])">🔊 ¡Escuchar!</button> <button class="btn" onclick="say(q.it[q.k].x[0],1)">🐢</button></div>
     <div class="opts" style="margin-top:12px">${op.map(z=>`<button class="opt" data-r="${z===x?1:0}" onclick="ansT(this)">${z[2]}<small>${z[1]}</small></button>`).join("")}</div><div class="center msg" id="msg"></div>`;setTimeout(()=>say(x[0]),300)}
+  else if(o.t==="sp"){app.innerHTML=h+`<div class="card center" id="spz"></div><div class="center msg" id="msg"></div>`;spellUI(x,ok=>resT(ok,x))}
   else if(o.t==="ew"){const op=shuf([x,...shuf(W().filter(z=>z!==x)).slice(0,2)]);
     app.innerHTML=h+`<p class="center">👀 ¿Cómo se dice en inglés?</p><div class="center huge">${x[2]}</div>
     <div class="opts" style="grid-template-columns:1fr">${op.map(z=>`<button class="opt txt" data-r="${z===x?1:0}" onclick="ansT(this)">${z[0]}</button>`).join("")}</div><div class="center msg" id="msg"></div>`}
@@ -387,7 +410,7 @@ function resT(ok,x){let pr;if(ok){q.ok++;dingOk();sec("msg").innerHTML=`✅ <b>$
 function ansT(b){const x=q.it[q.k].x;document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.r==="1")o.classList.add("ok")});if(b.dataset.r!=="1")b.classList.add("bad");resT(b.dataset.r==="1",x)}
 function chkO(){const x=q.it[q.k].x;if(q.pool.length)return toast("Usa todas las palabras 😉");sec("chk").disabled=true;resT(nrm(q.built.join(" "))===nrm(x[0]),x)}
 function endT(){const n=q.it.length,pct=Math.round(q.ok/n*100),s=stars(pct),pass=pct>=70,d=D[cur];registrar(pct);
-  if(pass){markSt(5);confetti();fanfare()}let mf=motiv(pass);if(pass&&cur===ND-1)mf=mf.replace("Continúa con la clase siguiente.","¡Terminaste todo el curso, eres un campeón!");setTimeout(()=>sayEs(mf),1100);
+  if(pass){markSt(6);confetti();fanfare()}let mf=motiv(pass);if(pass&&cur===ND-1)mf=mf.replace("Continúa con la clase siguiente.","¡Terminaste todo el curso, eres un campeón!");setTimeout(()=>sayEs(mf),1100);
   app.innerHTML=hdr("🏆 Reto final")+`<div class="card center"><div style="font-size:2.6rem">${pass?"⭐".repeat(s):"💪"}</div><div class="big">${q.ok} de ${n}</div>
   ${pass?`<p style="font-size:1.2rem">¡Ganaste el sticker!</p><div style="font-size:5rem;line-height:1.1">${d.e}</div>`:`<p style="font-size:1.1rem">Necesitas ${Math.ceil(n*0.7)} para pasar. ¡Tú puedes!</p>`}
   <div class="max" style="justify-content:center">${OWL(60)}<div class="bub">${mf} <button class="btn sm" onclick="sayEs('${esc(mf)}')">🔁</button></div></div>
