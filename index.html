@@ -205,7 +205,7 @@ const W=()=>D[cur].w,F=()=>D[cur].f,C=()=>D[cur].c;
 const stars=p=>p>=100?3:p>=85?2:p>=70?1:0;
 
 // ---------- voces (mujer) ----------
-let rate=(()=>{try{return Math.min(1,Math.max(0.5,+localStorage.getItem("ek_rate3")||0.65))}catch(e){return 0.65}})();
+let rate=(()=>{try{return Math.min(1,Math.max(0.5,+localStorage.getItem("ek_rate4")||0.6))}catch(e){return 0.6}})();
 let vEN=null,vES=null,vLEO=null,VEN=[],VES=[];
 const FEN=/samantha|zira|aria|jenny|ava|emma|michelle|susan|karen|moira|tessa|serena|allison|joanna|salli|kimberly|ivy|google us english|female/i;
 const FES=/paulina|m[oó]nica|helena|elvira|dalia|camila|sabina|laura|paloma|elena|marisol|valentina|ximena|catalina|salom|luc[ií]a|google espa/i;
@@ -220,7 +220,7 @@ let MXT=null;
 function mxOn(t){clearTimeout(MXT);const m=sec("mx");if(!m)return;sec("mxt").textContent=t.length>240?t.slice(0,237)+"…":t;m.classList.add("on")}
 function mxOff(){clearTimeout(MXT);MXT=setTimeout(()=>{const m=sec("mx");if(m)m.classList.remove("on")},500)}
 function talk(u,t){u.addEventListener("start",()=>mxOn(t));u.addEventListener("end",mxOff);u.addEventListener("error",mxOff)}
-function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),u=U(s,L?vLEO:vEN,"en-US",slow?0.4:rate,L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+function say(t,slow,cb,who){try{speechSynthesis.cancel();const L=who==="leo",s=strip(t),ph=s.trim().includes(" "),u=U(s,L?vLEO:vEN,"en-US",slow?(ph?0.35:0.4):(ph?rate*0.8:rate),L?1.9:1.4);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 function sayEs(t,cb){try{speechSynthesis.cancel();const s=strip(t),u=U(s,vES,"es-PE",0.75);talk(u,s);if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 
 // ---------- sonidos y fiesta ----------
@@ -256,7 +256,7 @@ function ajustes(){const d=document.createElement("div");d.className="modal";
   d.innerHTML=`<div class="card" style="text-align:left"><h3 style="margin:0 0 6px">⚙️ Ajustes <small class="es">(para papás)</small></h3>
   <label class="es">Voz en inglés</label><select onchange="vEN=VEN[+this.value]||null;try{localStorage.setItem('ek_voice',vEN?vEN.name:'')}catch(e){}say('Hello! I am Max.')">${VEN.map((v,i)=>`<option value="${i}"${v===vEN?" selected":""}>${v.name}${i===0?" · recomendada":""}</option>`).join("")||"<option>Voz del sistema</option>"}</select>
   <label class="es" style="display:block;margin-top:10px">Voz en español</label><select onchange="vES=VES[+this.value]||null;try{localStorage.setItem('ek_voice_es',vES?vES.name:'')}catch(e){}sayEs('¡Hola! Soy Max.')">${VES.map((v,i)=>`<option value="${i}"${v===vES?" selected":""}>${v.name}${i===0?" · recomendada":""}</option>`).join("")||"<option>Voz del sistema</option>"}</select>
-  <label class="es" style="display:block;margin-top:10px">Velocidad: <b id="rv">${rate.toFixed(2)}</b></label><input type="range" min="0.5" max="1" step="0.05" value="${rate}" style="width:100%" oninput="rate=+this.value;sec('rv').textContent=rate.toFixed(2);try{localStorage.setItem('ek_rate3',rate)}catch(e){}">
+  <label class="es" style="display:block;margin-top:10px">Velocidad: <b id="rv">${rate.toFixed(2)}</b></label><input type="range" min="0.5" max="1" step="0.05" value="${rate}" style="width:100%" oninput="rate=+this.value;sec('rv').textContent=rate.toFixed(2);try{localStorage.setItem('ek_rate4',rate)}catch(e){}">
   <div class="row c" style="margin-top:12px"><button class="btn bl" onclick="say('Hello! Let us learn English.')">🔊 Probar</button><button class="btn go" onclick="this.closest('.modal').remove()">Listo</button></div></div>`;document.body.append(d)}
 
 // ---------- racha ----------
@@ -328,7 +328,7 @@ const BIEN=()=>["¡Muy bien! Sigue así.","¡Excelente, "+am()+"! Lo hiciste muy
 const bien=()=>rnd(BIEN()),mal=()=>rnd(MAL());
 let SQN=0;
 const dur=(t,es,sl)=>(es?450+t.length*85:500+t.length*110)*(sl?2.3:1);
-function seq(parts,next){const id=++SQN;let k=0;const run=()=>{if(id!==SQN)return;if(k>=parts.length){if(next)next();return}const p=parts[k++],me=k;let ok=false;const go=()=>{if(ok||id!==SQN||k!==me)return;ok=true;run()};if(p[4])p[4]();if(p[1])sayEs(p[0],go);else say(p[0],p[3],go,p[2]);setTimeout(go,dur(p[0],p[1],p[3]))};run()}
+function seq(parts,next){const id=++SQN;let k=0;const run=()=>{if(id!==SQN)return;if(k>=parts.length){if(next)next();return}const p=parts[k++],me=k;let ok=false;const go=()=>{if(ok||id!==SQN||k!==me)return;ok=true;run()};if(p[4])p[4]();if(p[1])sayEs(p[0],go);else say(p[0],p[3],go,p[2]);const t0=Date.now(),chk=()=>{if(ok||id!==SQN||k!==me)return;let sp=false;try{sp=speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<15000)return setTimeout(chk,250);go()};setTimeout(chk,dur(p[0],p[1],p[3]))};run()}
 const FIN=["¡Genial! Lo has hecho muy bien.","¡Muy bien! Lo lograste.","¡Excelente trabajo!","¡Súper! Lo hiciste genial."];
 function fin(k){markSt(k);confetti();fanfare();const p=rnd(PRAISE),nx=k+1<SX.length?k+1:-1,ft=rnd(FIN)+(nx>=0?" Continúa con la siguiente actividad.":"");setTimeout(()=>sayEs(ft),500);
   app.innerHTML=hdr(SX[k][0]+" "+SX[k][1])+`<div class="card center"><div style="font-size:4rem">🎉</div><div class="max" style="justify-content:center">${OWL(70)}<div class="bub"><b>${p[0]}</b><br>${ft}</div></div>
@@ -497,12 +497,13 @@ function endT(){const n=q.it.length,pct=Math.round(q.ok/n*100),s=stars(pct),pass
 // ---------- resumen de la clase ----------
 const LEARN=["saludar, despedirnos y decir nuestro nombre","decir los colores","contar hasta diez y decir cuántos años tenemos","nombrar animales y decir qué mascota tenemos",null,"presentar a nuestra familia","nombrar las partes del cuerpo","nombrar comidas y pedir algo con educación","nombrar la ropa",null,"nombrar las partes de la casa","nombrar las cosas del colegio","nombrar juguetes e invitar a jugar","decir cómo nos sentimos",null,"hablar del clima","nombrar cosas de la naturaleza","decir lo que podemos hacer","hablar de deportes",null,"decir qué queremos ser de grandes","decir cómo vamos a los lugares","nombrar lugares de la ciudad","nombrar animales salvajes",null,"nombrar frutas y verduras y decir qué nos gusta","saludar en un cumpleaños","usar palabras opuestas","contar nuestro día",null];
 function resumen(){const d=D[cur],f=F(),a=f[0],b=f[1]||f[0],n=nom(),ap=LEARN[cur]?"Hoy aprendimos a "+LEARN[cur]+".":"Hoy repasamos lo que aprendimos en los últimos días.";
-  const t1="¡Muy bien"+(n?", "+n:"")+"! "+ap;
+  const t1="¡Muy bien"+(n?" "+n:"")+"! "+ap;
   const ph=x=>`<div class="sp"><button class="btn sm bl" onclick="say('${esc(x[0])}')">🔊</button><div><div class="word" style="font-size:1.35rem">${x[0]}</div>${x[3]?`<div class="pr" style="font-size:1rem">[ ${x[3]} ]</div>`:""}<div class="es">${x[1]}</div></div></div>`;
   const m=document.createElement("div");m.className="modal";document.body.classList.add("sum");
   m.innerHTML=`<div class="card" style="text-align:left;max-width:420px"><div class="max" style="margin:0 0 8px">${OWL(78)}<div class="bub"><b>${t1}</b></div></div><div class="es" style="font-weight:700;margin:4px 0">📚 Por ejemplo:</div>${ph(a)}${b!==a?ph(b):""}<button class="btn go" style="width:100%;margin-top:12px;font-size:1.2rem">¡Genial! ✓</button></div>`;
   m.querySelector(".btn.go").onclick=()=>{SQN++;try{speechSynthesis.cancel()}catch(e){}m.remove();document.body.classList.remove("sum")};document.body.append(m);
-  seq([[t1+" Por ejemplo, para decir: "+a[1]+", decimos:",1],[a[0]]].concat(b!==a?[["Y también:",1],[b[0]],["que significa: "+b[1],1]]:[]))}
+  const lw=t=>{t=String(t).replace(/[¡!¿?.]/g,"").trim();return t.charAt(0).toLowerCase()+t.slice(1)},fin2=[["¡Continúa aprendiendo!",1]];
+  seq([[t1+(LEARN[cur]?" Para":" Por ejemplo, para")+" decir "+lw(a[1])+" en inglés, se dice:",1],[a[0]]].concat(b!==a?[["Y para decir "+lw(b[1])+", se dice:",1],[b[0]]]:[],fin2))}
 
 // ---------- motivación y bienvenida ----------
 const MOT_OK=["¡Genial! Lo has hecho muy bien. Continúa con la clase siguiente.","¡Excelente! Ganaste tu sticker. Continúa con la clase siguiente.","¡Muy bien! Cada día aprendes más. Continúa con la clase siguiente.","¡Súper! Lo lograste. Continúa con la clase siguiente.","¡Felicitaciones! Tu esfuerzo da frutos. Continúa con la clase siguiente."];
